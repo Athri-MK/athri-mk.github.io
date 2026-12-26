@@ -1,61 +1,148 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Athri M K Hegade — Portfolio</title>
+  <meta name="description" content="Portfolio of Athri M K Hegade, Information Science &amp; Engineering student at JNNCE, Shivamogga (2025–2029).">
+  <link rel="canonical" href="https://athri-mk.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Athri M K Hegade — Portfolio">
+  <meta property="og:description" content="Information Science &amp; Engineering student at JNNCE, Shivamogga.">
+  <meta property="og:url" content="https://athri-mk.github.io/">
   <style>
+    :root {
+      --bg: #0b1120; --surface: #151f35; --line: #2b3a58;
+      --text: #e2e8f0; --muted: #a8b5ca; --accent: #5eead4; --ink: #06231f;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 720px;
-      margin: 48px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      background: #0f172a;
-      color: #e2e8f0;
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 1rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
     }
-    h1 { margin-bottom: 4px; color: #f8fafc; }
-    h2 { margin-top: 32px; font-size: 1.1rem; color: #38bdf8; }
-    p.sub { margin-top: 0; color: #94a3b8; }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+    .wrap { width: min(100% - 2.5rem, 62rem); margin-inline: auto; }
+    .skip { position: absolute; left: 1rem; top: -5rem; background: var(--bg); padding: .5rem 1rem; }
+    .skip:focus { top: 1rem; }
+
+    .hero {
+      padding: 5.5rem 0 4.5rem; border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(60rem 28rem at 85% -10%, rgba(94,234,212,.18), transparent 60%),
+        radial-gradient(45rem 24rem at 0% 110%, rgba(99,102,241,.22), transparent 60%);
+    }
+    .eyebrow { margin: 0; color: var(--accent); font-weight: 600; }
+    h1 { margin: .4rem 0 .8rem; font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.1; letter-spacing: -.02em; }
+    .lead { max-width: 42rem; margin: 0 0 2rem; color: var(--muted); font-size: 1.1rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .btn {
+      padding: .65rem 1.25rem; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--text); text-decoration: none; font-weight: 600;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+
+    section { padding: 3.5rem 0 0; }
+    h2 { margin: 0 0 1.25rem; font-size: 1.6rem; }
+    .about p { max-width: 42rem; margin: 0; color: var(--muted); }
+
+    .grid {
+      display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    }
     .card {
-      display: block;
-      padding: 14px 16px;
-      margin: 10px 0;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      background: #1e293b;
-      color: #f8fafc;
-      text-decoration: none;
+      display: flex; flex-direction: column; height: 100%; padding: 1.4rem;
+      border: 1px solid var(--line); border-radius: 1rem; background: var(--surface);
+      color: var(--text); text-decoration: none;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
     }
-    .card:hover { border-color: #38bdf8; }
-    .card span { display: block; font-size: 0.9rem; color: #94a3b8; }
-    .links a { color: #38bdf8; margin-right: 16px; text-decoration: none; }
-    .links a:hover { text-decoration: underline; }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-4px); border-color: var(--accent);
+      box-shadow: 0 1rem 2rem rgba(0,0,0,.35);
+    }
+    .tag {
+      align-self: flex-start; padding: .15rem .65rem; border: 1px solid var(--line);
+      border-radius: 999px; color: var(--accent); font-size: .8rem;
+    }
+    h3 { margin: 1rem 0 .4rem; font-size: 1.15rem; overflow-wrap: anywhere; }
+    .card p { margin: 0 0 1.25rem; color: var(--muted); }
+    .go { margin-top: auto; color: var(--accent); font-weight: 600; }
+
+    footer { margin-top: 4.5rem; padding: 1.75rem 0; border-top: 1px solid var(--line); color: var(--muted); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; }
+    footer p { margin: 0; }
+    footer nav { display: flex; gap: 1.25rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card { transition: none; }
+      .card:hover, .card:focus-visible { transform: none; }
+    }
   </style>
 </head>
 <body>
-  <h1>Athri M K Hegade</h1>
-  <p class="sub">Information Science &amp; Engineering Student · JNNCE, Shivamogga (2025–2029)</p>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <h2>Live Websites</h2>
-  <a class="card" href="https://github.io">
-    MealBridge
-    <span>Food-sharing web app hosted on GitHub Pages</span>
-  </a>
-  <a class="card" href="https://github.io">
-    cacao-ai-inspector
-    <span>AI web app for inspecting cacao batches (hosted on Streamlit)</span>
-  </a>
-  <a class="card" href="https://github.io">
-    dancing-with-the-sars
-    <span>Interactive web project published on GitHub Pages</span>
-  </a>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Information Science &amp; Engineering Student</p>
+      <h1>Athri M K Hegade</h1>
+      <p class="lead">Jawaharlal Nehru New College of Engineering (JNNCE), Shivamogga · 2025–2029</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn" href="https://github.com/Athri-MK" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/athri-m-k-hegade-024380399/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </header>
 
-  <h2>Profiles</h2>
-  <div class="links">
-    <a href="https://github.com/Athri-MK">GitHub</a>
-    <a href="https://www.linkedin.com/in/athri-m-k-hegade-024380399/">LinkedIn</a>
-    
-  </div>
+  <main id="main" class="wrap">
+    <section class="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p>I am studying Information Science &amp; Engineering at JNNCE, Shivamogga, in the 2025–2029 batch. My projects here include a food-sharing web app, an AI app for inspecting cacao batches and an interactive web project.</p>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <ul class="grid">
+        <li>
+          <a class="card" href="https://athri-mk.github.io/MealBridge/" target="_blank" rel="noopener noreferrer">
+            <span class="tag">GitHub Pages</span>
+            <h3>MealBridge</h3>
+            <p>A food-sharing web app.</p>
+            <span class="go">Visit site <span aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="https://cacao-ai-inspector-g6gnc4r5nutdnbqvdczfpa.streamlit.app/" target="_blank" rel="noopener noreferrer">
+            <span class="tag">Streamlit</span>
+            <h3>cacao-ai-inspector</h3>
+            <p>An AI web app for inspecting cacao batches.</p>
+            <span class="go">Open app <span aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="https://athri-mk.github.io/dancing-with-the-sars/" target="_blank" rel="noopener noreferrer">
+            <span class="tag">GitHub Pages</span>
+            <h3>dancing-with-the-sars</h3>
+            <p>An interactive web project.</p>
+            <span class="go">Visit site <span aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Athri M K Hegade</p>
+      <nav aria-label="Profiles">
+        <a href="https://github.com/Athri-MK" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/athri-m-k-hegade-024380399/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
